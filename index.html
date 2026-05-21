@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="ur" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chemical Engineering - Roman Urdu Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rust: #C0392B;
+    --rust-light: #E74C3C;
+    --steel: #2C3E50;
+    --blue: #2980B9;
+    --blue-light: #3498DB;
+    --cream: #FDFAF5;
+    --warm-gray: #F0EBE3;
+    --text: #1A1A1A;
+    --muted: #7F8C8D;
+    --gold: #D4AC0D;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.8;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--steel) 0%, #1a252f 60%, #0d1b2a 100%);
+    color: white;
+    padding: 80px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .hero h1 span { color: #E87C6B; }
+  .hero p {
+    font-size: 1.15rem;
+    opacity: 0.85;
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--rust);
+    color: white;
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  /* CONTAINER */
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+  /* SECTION TITLES */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--steel);
+    margin: 60px 0 30px;
+    padding-bottom: 12px;
+    border-bottom: 3px solid var(--rust);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title .icon {
+    width: 40px; height: 40px;
+    background: var(--rust);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  /* CONCEPT CARDS */
+  .concept-card {
+    background: white;
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    border-left: 5px solid var(--rust);
+  }
+  .concept-card.blue { border-left-color: var(--blue); }
+  .concept-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--steel);
+    margin-bottom: 12px;
+  }
+  .concept-card p { color: #444; margin-bottom: 10px; }
+  .highlight-box {
+    background: var(--warm-gray);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-top: 14px;
+    font-size: 0.95rem;
+  }
+  .highlight-box strong { color: var(--rust); }
+
+  /* BIG EQUATION */
+  .equation-box {
+    background: white;
+    border-radius: 20px;
+    padding: 48px 32px;
+    text-align: center;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.08);
+    margin: 32px 0;
+  }
+  .equation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 24px 0;
+  }
+  .eq-term {
+    text-align: center;
+  }
+  .eq-term .label {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--steel);
+  }
+  .eq-term .sublabel {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .eq-term.rust .label { color: var(--rust); }
+  .eq-term.blue-t .label { color: var(--blue); }
+  .eq-operator {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  /* SVG DIAGRAMS */
+  .diagram-wrapper {
+    background: white;
+    border-radius: 16px;
+    padding: 32px;
+    margin: 24px 0;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+  }
+  .diagram-wrapper h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--steel);
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  svg { display: block; margin: 0 auto; overflow: visible; }
+
+  /* TOOLKIT GRID */
+  .toolkit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin: 24px 0;
+  }
+  @media(max-width: 600px) { .toolkit-grid { grid-template-columns: 1fr; } }
+  .toolkit-col {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+  }
+  .toolkit-col.rust-col { border-top: 4px solid var(--rust); }
+  .toolkit-col.blue-col { border-top: 4px solid var(--blue); }
+  .toolkit-col h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--warm-gray);
+  }
+  .toolkit-col.rust-col h4 { color: var(--rust); }
+  .toolkit-col.blue-col h4 { color: var(--blue); }
+  .toolkit-item {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    font-size: 0.9rem;
+    border-bottom: 1px dashed #eee;
+    align-items: flex-start;
+  }
+  .toolkit-item:last-child { border-bottom: none; }
+  .toolkit-num {
+    font-weight: 600;
+    min-width: 24px;
+    font-size: 0.8rem;
+    padding-top: 2px;
+  }
+  .rust-col .toolkit-num { color: var(--rust); }
+  .blue-col .toolkit-num { color: var(--blue); }
+
+  /* STAT BOX */
+  .stat-box {
+    background: linear-gradient(135deg, var(--steel) 0%, #1a252f 100%);
+    color: white;
+    border-radius: 20px;
+    padding: 48px 32px;
+    text-align: center;
+    margin: 32px 0;
+  }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(4rem, 12vw, 7rem);
+    font-weight: 900;
+    color: var(--rust-light);
+    line-height: 1;
+  }
+  .stat-desc { font-size: 1rem; opacity: 0.8; margin-top: 12px; }
+  .stat-quote {
+    font-style: italic;
+    opacity: 0.7;
+    margin-top: 24px;
+    font-size: 0.9rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 20px;
+  }
+
+  /* THREE COLS */
+  .three-cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 24px 0;
+  }
+  @media(max-width: 640px) { .three-cols { grid-template-columns: 1fr; } }
+  .col-card {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+  }
+  .col-card .icon-big { font-size: 2.5rem; margin-bottom: 14px; display: block; }
+  .col-card h5 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--steel);
+    margin-bottom: 10px;
+  }
+  .col-card p { font-size: 0.88rem; color: #555; }
+
+  /* MCQ SECTION */
+  .mcq-section {
+    background: var(--steel);
+    color: white;
+    padding: 60px 0;
+    margin-top: 60px;
+  }
+  .mcq-section .section-title { color: white; border-bottom-color: var(--rust-light); }
+  .mcq-section .section-title .icon { background: var(--rust-light); }
+
+  .mcq-container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+  .mcq-card {
+    background: rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: background 0.2s;
+  }
+  .mcq-card:hover { background: rgba(255,255,255,0.1); }
+  .mcq-num {
+    font-size: 0.75rem;
+    color: var(--rust-light);
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .mcq-q {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+  .mcq-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  @media(max-width: 580px) { .mcq-options { grid-template-columns: 1fr; } }
+  .mcq-opt {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: rgba(255,255,255,0.85);
+    text-align: left;
+  }
+  .mcq-opt:hover { background: rgba(255,255,255,0.12); }
+  .mcq-opt.correct { background: rgba(39, 174, 96, 0.3); border-color: #27AE60; color: #7DEFA1; }
+  .mcq-opt.wrong { background: rgba(231, 76, 60, 0.3); border-color: #E74C3C; color: #FF9999; }
+  .mcq-answer {
+    display: none;
+    margin-top: 14px;
+    padding: 12px 16px;
+    background: rgba(39,174,96,0.15);
+    border-left: 3px solid #27AE60;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    color: #A8F0C6;
+  }
+  .mcq-answer.show { display: block; }
+  .show-ans-btn {
+    margin-top: 14px;
+    background: var(--rust);
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    font-family: 'Source Serif 4', serif;
+    transition: background 0.2s;
+  }
+  .show-ans-btn:hover { background: var(--rust-light); }
+
+  /* SCORE PANEL */
+  .score-panel {
+    background: rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+  .score-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 900; color: #F0D060; }
+  .score-label { font-size: 0.85rem; opacity: 0.7; }
+  .reset-btn {
+    background: var(--rust);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 24px;
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .reset-btn:hover { background: var(--rust-light); transform: translateY(-1px); }
+
+  /* FOOTER */
+  .footer {
+    background: #0d1b2a;
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 30px;
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">📚 Depth Study Guide</div>
+  <h1>Chemical Engineering<br><span>The Universal Toolkit</span></h1>
+  <p>Poori presentation ka Roman Urdu mein complete explanation — diagrams aur 50 MCQs ke saath</p>
+</div>
+
+<div class="container">
+
+  <!-- SLIDE 1 EXPLANATION -->
+  <div class="section-title">
+    <div class="icon">🏭</div>
+    Slide 1: Modern Duniya Kaise Banti Hai?
+  </div>
+
+  <div class="concept-card">
+    <h3>Sawaal: "How is the modern world built?"</h3>
+    <p><strong>Roman Urdu mein:</strong> Aaj ki duniya mein jo cheezein hum use karte hain — dawaiyaan, plastic, petrol, soap, fertilizer — ye sab chemical engineering ki wajah se banti hain.</p>
+    <p>Raw materials (kachcha maal) se lekar finished products (tayaar cheez) tak ka safar bohot complex hota hai. Lekin chemical engineers is complexity ko ek simple, powerful system se manage karte hain.</p>
+    <div class="highlight-box">
+      💡 <strong>Asaan misaal:</strong> Jaise ek ghar banane ke liye bricks, cement, aur lohe ki zaroorat hoti hai — waise hi chemical plants mein reactions aur physical steps ki zaroorat hoti hai.
+    </div>
+  </div>
+
+  <!-- FLOW DIAGRAM: Modern World -->
+  <div class="diagram-wrapper">
+    <h4>🏭 Raw Materials → Chemical Engineering → Products</h4>
+    <svg width="100%" viewBox="0 0 700 120" style="max-width:700px">
+      <!-- Raw Materials -->
+      <rect x="10" y="30" width="130" height="60" rx="10" fill="#ECF0F1" stroke="#BDC3C7" stroke-width="2"/>
+      <text x="75" y="55" text-anchor="middle" font-size="11" fill="#2C3E50" font-family="serif" font-weight="bold">Raw Materials</text>
+      <text x="75" y="72" text-anchor="middle" font-size="10" fill="#7F8C8D" font-family="serif">(Kachcha Maal)</text>
+      <text x="75" y="84" text-anchor="middle" font-size="10" fill="#7F8C8D" font-family="serif">Coal, Oil, Gas</text>
+      <!-- Arrow -->
+      <path d="M 142 60 L 200 60" stroke="#C0392B" stroke-width="3" marker-end="url(#arrowRed)"/>
+      <defs>
+        <marker id="arrowRed" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#C0392B"/>
+        </marker>
+        <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#2980B9"/>
+        </marker>
+      </defs>
+      <!-- Chem Eng Box -->
+      <rect x="200" y="15" width="300" height="90" rx="12" fill="#2C3E50"/>
+      <text x="350" y="45" text-anchor="middle" font-size="13" fill="white" font-family="serif" font-weight="bold">Chemical Engineering</text>
+      <text x="350" y="65" text-anchor="middle" font-size="10" fill="#E87C6B" font-family="serif">Unit Processes + Unit Operations</text>
+      <text x="350" y="82" text-anchor="middle" font-size="10" fill="rgba(255,255,255,0.6)" font-family="serif">(Chemical Changes + Physical Changes)</text>
+      <!-- Arrow -->
+      <path d="M 502 60 L 560 60" stroke="#2980B9" stroke-width="3" marker-end="url(#arrowBlue)"/>
+      <!-- Finished Products -->
+      <rect x="560" y="30" width="130" height="60" rx="10" fill="#EBF5FB" stroke="#3498DB" stroke-width="2"/>
+      <text x="625" y="55" text-anchor="middle" font-size="11" fill="#2C3E50" font-family="serif" font-weight="bold">Products</text>
+      <text x="625" y="72" text-anchor="middle" font-size="10" fill="#7F8C8D" font-family="serif">Medicine, Plastic</text>
+      <text x="625" y="84" text-anchor="middle" font-size="10" fill="#7F8C8D" font-family="serif">Fuel, Fertilizer</text>
+    </svg>
+  </div>
+
+  <!-- SLIDE 2 EXPLANATION -->
+  <div class="section-title">
+    <div class="icon">⚗️</div>
+    Slide 2: Chemical Engineering Ka Formula
+  </div>
+
+  <div class="equation-box">
+    <p style="color:var(--muted); margin-bottom:20px; font-size:0.95rem;">Chemical manufacturing ki puri complexity ko sirf is equation se samjho:</p>
+    <div class="equation">
+      <div class="eq-term">
+        <div class="label">Chemical Engineering</div>
+        <div class="sublabel">Poora System</div>
+      </div>
+      <div class="eq-operator">=</div>
+      <div class="eq-term rust">
+        <div class="label">Unit Processes</div>
+        <div class="sublabel" style="color:var(--rust)">"MAKE" Blocks (Chemical Changes)</div>
+      </div>
+      <div class="eq-operator">+</div>
+      <div class="eq-term blue-t">
+        <div class="label">Unit Operations</div>
+        <div class="sublabel" style="color:var(--blue)">"MOVE" Blocks (Physical Changes)</div>
+      </div>
+    </div>
+    <div class="highlight-box" style="text-align:left">
+      🎯 <strong>Simple Urdu mein:</strong> Chemical Engineering = Cheezein Banana (Unit Processes) + Cheezein Hilana/Alag Karna (Unit Operations)
+    </div>
+  </div>
+
+  <!-- SLIDE 3: Unit Processes -->
+  <div class="section-title">
+    <div class="icon">🔥</div>
+    Slide 3: Unit Processes — "MAKE" Blocks
+  </div>
+
+  <div class="concept-card">
+    <h3>Unit Process kya hota hai?</h3>
+    <p><strong>Definition:</strong> Ek unit process wo chemical reaction hai jo industrial scale par hoti hai. Isme ek material dusri material mein fundamentally badal jaata hai.</p>
+    <p><strong>Focus:</strong> Chemical change par — matlab ek cheez ki asli identity badal jaati hai.</p>
+    <div class="highlight-box">
+      🧪 <strong>Misaal:</strong> Hydrogen aur Nitrogen milo → Ammonia banti hai. Ye ek chemical change hai — naya molecule bana. Ye ek <strong>Unit Process</strong> (Synthesis) hai.
+    </div>
+  </div>
+
+  <!-- DIAGRAM: Unit Process -->
+  <div class="diagram-wrapper">
+    <h4>🔥 Unit Process ka Concept — Chemical Change</h4>
+    <svg width="100%" viewBox="0 0 700 160" style="max-width:700px">
+      <defs>
+        <marker id="arr1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#C0392B"/></marker>
+      </defs>
+      <!-- Input A -->
+      <rect x="10" y="50" width="110" height="60" rx="10" fill="#FDECEA" stroke="#E74C3C" stroke-width="2"/>
+      <text x="65" y="78" text-anchor="middle" font-size="12" fill="#C0392B" font-family="serif" font-weight="bold">Material A</text>
+      <text x="65" y="96" text-anchor="middle" font-size="10" fill="#888" font-family="serif">e.g. H₂ Gas</text>
+      <!-- Input B -->
+      <rect x="10" y="125" width="110" height="28" rx="8" fill="#FDECEA" stroke="#E74C3C" stroke-width="1.5"/>
+      <text x="65" y="143" text-anchor="middle" font-size="11" fill="#C0392B" font-family="serif">Material B (N₂)</text>
+      <!-- Arrows to reactor -->
+      <path d="M 122 80 L 200 100" stroke="#C0392B" stroke-width="2.5" marker-end="url(#arr1)"/>
+      <path d="M 122 139 L 200 110" stroke="#C0392B" stroke-width="2" marker-end="url(#arr1)"/>
+      <!-- Reactor -->
+      <ellipse cx="280" cy="100" rx="78" ry="55" fill="#2C3E50"/>
+      <text x="280" y="90" text-anchor="middle" font-size="12" fill="white" font-family="serif" font-weight="bold">REACTOR</text>
+      <text x="280" y="107" text-anchor="middle" font-size="10" fill="#E87C6B" font-family="serif">(High Temp,</text>
+      <text x="280" y="121" text-anchor="middle" font-size="10" fill="#E87C6B" font-family="serif">Pressure, Catalyst)</text>
+      <!-- Arrow out -->
+      <path d="M 358 100 L 430 100" stroke="#27AE60" stroke-width="3" marker-end="url(#arrGreen)"/>
+      <defs>
+        <marker id="arrGreen" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#27AE60"/></marker>
+      </defs>
+      <!-- Output -->
+      <rect x="430" y="65" width="140" height="70" rx="12" fill="#EAFAF1" stroke="#27AE60" stroke-width="2.5"/>
+      <text x="500" y="92" text-anchor="middle" font-size="12" fill="#1E8449" font-family="serif" font-weight="bold">NEW Material</text>
+      <text x="500" y="109" text-anchor="middle" font-size="11" fill="#1E8449" font-family="serif">e.g. NH₃ (Ammonia)</text>
+      <text x="500" y="126" text-anchor="middle" font-size="10" fill="#888" font-family="serif">Chemical Identity Changed!</text>
+      <!-- Label bottom -->
+      <text x="280" y="168" text-anchor="middle" font-size="11" fill="#C0392B" font-family="serif" font-style="italic">✦ Ye hai Unit Process — Chemical change hoti hai ✦</text>
+    </svg>
+  </div>
+
+  <!-- SLIDE 4: Unit Operations -->
+  <div class="section-title">
+    <div class="icon">🔄</div>
+    Slide 4: Unit Operations — "MOVE" Blocks
+  </div>
+
+  <div class="concept-card blue">
+    <h3>Unit Operation kya hota hai?</h3>
+    <p><strong>Definition:</strong> Ek unit operation ek physical change hai jo materials ko prepare karta, alag karta, ya transport karta hai — bina unki chemical identity badlaye.</p>
+    <p><strong>Focus:</strong> Physical steps — jaise paani ko garam karna, cheezein filter karna, ya mix karna.</p>
+    <div class="highlight-box">
+      💧 <strong>Misaal:</strong> Ek mixture ko filter karna — solid alag ho jaata hai, liquid alag. Lekin dono ki chemical identity waisi hi rehti hai. Ye ek <strong>Unit Operation</strong> (Filtration) hai.
+    </div>
+  </div>
+
+  <!-- DIAGRAM: Unit Operation -->
+  <div class="diagram-wrapper">
+    <h4>🔄 Unit Operation ka Concept — Physical Change (Identity Same Rehti Hai)</h4>
+    <svg width="100%" viewBox="0 0 700 160" style="max-width:700px">
+      <defs>
+        <marker id="arrB" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#2980B9"/></marker>
+        <marker id="arrB2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#2980B9"/></marker>
+      </defs>
+      <!-- Input: Mixed -->
+      <rect x="10" y="60" width="130" height="60" rx="10" fill="#EBF5FB" stroke="#3498DB" stroke-width="2"/>
+      <text x="75" y="83" text-anchor="middle" font-size="11" fill="#2980B9" font-family="serif" font-weight="bold">Mixed Material</text>
+      <text x="75" y="100" text-anchor="middle" font-size="10" fill="#888" font-family="serif">(Solid + Liquid)</text>
+      <text x="75" y="114" text-anchor="middle" font-size="10" fill="#888" font-family="serif">Still same chemicals</text>
+      <!-- Arrow -->
+      <path d="M 142 90 L 210 90" stroke="#2980B9" stroke-width="2.5" marker-end="url(#arrB)"/>
+      <!-- Operation box -->
+      <rect x="210" y="45" width="150" height="90" rx="12" fill="#2980B9"/>
+      <text x="285" y="75" text-anchor="middle" font-size="12" fill="white" font-family="serif" font-weight="bold">FILTER / DISTILL</text>
+      <text x="285" y="93" text-anchor="middle" font-size="10" fill="rgba(255,255,255,0.8)" font-family="serif">Unit Operation</text>
+      <text x="285" y="110" text-anchor="middle" font-size="10" fill="rgba(255,255,255,0.7)" font-family="serif">(Physical Separation)</text>
+      <!-- Two arrows out -->
+      <path d="M 362 75 L 430 55" stroke="#2980B9" stroke-width="2" marker-end="url(#arrB2)"/>
+      <path d="M 362 105 L 430 125" stroke="#2980B9" stroke-width="2" marker-end="url(#arrB2)"/>
+      <!-- Output 1 -->
+      <rect x="430" y="30" width="140" height="50" rx="10" fill="#D5EEF9" stroke="#3498DB" stroke-width="1.5"/>
+      <text x="500" y="53" text-anchor="middle" font-size="11" fill="#1A5276" font-family="serif" font-weight="bold">Solid — Same Solid!</text>
+      <text x="500" y="70" text-anchor="middle" font-size="10" fill="#888" font-family="serif">(Chemical ID unchanged)</text>
+      <!-- Output 2 -->
+      <rect x="430" y="105" width="140" height="50" rx="10" fill="#D5EEF9" stroke="#3498DB" stroke-width="1.5"/>
+      <text x="500" y="128" text-anchor="middle" font-size="11" fill="#1A5276" font-family="serif" font-weight="bold">Liquid — Same Liquid!</text>
+      <text x="500" y="145" text-anchor="middle" font-size="10" fill="#888" font-family="serif">(Chemical ID unchanged)</text>
+      <!-- Label -->
+      <text x="350" y="155" text-anchor="middle" font-size="11" fill="#2980B9" font-family="serif" font-style="italic">✦ Physical change — chemicals ki identity same rehti hai ✦</text>
+    </svg>
+  </div>
+
+  <!-- KEY DIFFERENCE TABLE -->
+  <div class="diagram-wrapper">
+    <h4>⚖️ Unit Process vs Unit Operation — Farq Samjho</h4>
+    <svg width="100%" viewBox="0 0 700 200" style="max-width:700px">
+      <!-- Headers -->
+      <rect x="10" y="10" width="330" height="40" rx="8" fill="#C0392B"/>
+      <text x="175" y="35" text-anchor="middle" font-size="14" fill="white" font-family="serif" font-weight="bold">Unit Process (Make)</text>
+      <rect x="360" y="10" width="330" height="40" rx="8" fill="#2980B9"/>
+      <text x="525" y="35" text-anchor="middle" font-size="14" fill="white" font-family="serif" font-weight="bold">Unit Operation (Move)</text>
+      <!-- Row 1 -->
+      <rect x="10" y="58" width="330" height="35" rx="4" fill="#FDECEA"/>
+      <text x="175" y="80" text-anchor="middle" font-size="12" fill="#333" font-family="serif">Chemical Identity BADAL JAATI hai</text>
+      <rect x="360" y="58" width="330" height="35" rx="4" fill="#EBF5FB"/>
+      <text x="525" y="80" text-anchor="middle" font-size="12" fill="#333" font-family="serif">Chemical Identity SAME rehti hai</text>
+      <!-- Row 2 -->
+      <rect x="10" y="100" width="330" height="35" rx="4" fill="#FDECEA"/>
+      <text x="175" y="122" text-anchor="middle" font-size="12" fill="#333" font-family="serif">Naya molecule banta hai</text>
+      <rect x="360" y="100" width="330" height="35" rx="4" fill="#EBF5FB"/>
+      <text x="525" y="122" text-anchor="middle" font-size="12" fill="#333" font-family="serif">Sirf separate/move/heat hota hai</text>
+      <!-- Row 3 -->
+      <rect x="10" y="142" width="330" height="40" rx="4" fill="#FDECEA"/>
+      <text x="175" y="160" text-anchor="middle" font-size="11" fill="#333" font-family="serif">Examples: Combustion, Oxidation,</text>
+      <text x="175" y="175" text-anchor="middle" font-size="11" fill="#333" font-family="serif">Polymerization, Fermentation</text>
+      <rect x="360" y="142" width="330" height="40" rx="4" fill="#EBF5FB"/>
+      <text x="525" y="160" text-anchor="middle" font-size="11" fill="#333" font-family="serif">Examples: Distillation, Filtration,</text>
+      <text x="525" y="175" text-anchor="middle" font-size="11" fill="#333" font-family="serif">Mixing, Heat Transfer, Drying</text>
+    </svg>
+  </div>
+
+  <!-- SLIDE 5: The Toolkit -->
+  <div class="section-title">
+    <div class="icon">🛠️</div>
+    Slide 5: Universal Toolkit — Puri List
+  </div>
+
+  <div class="concept-card">
+    <h3>Chemical Manufacturing ka Poora Toolkit</h3>
+    <p>Neeche di gayi list mein <strong>25 Unit Processes</strong> (chemical changes) aur <strong>17 Unit Operations</strong> (physical changes) hain. Ye saare chemical plants mein use hote hain.</p>
+  </div>
+
+  <div class="toolkit-grid">
+    <div class="toolkit-col rust-col">
+      <h4>🔥 Unit Processes (25) — Chemical Changes</h4>
+      <div class="toolkit-item"><span class="toolkit-num">1.</span><span><strong>Combustion</strong> — Jalna (fuel + oxygen → energy)</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">2.</span><span><strong>Oxidation</strong> — Oxygen se react karna</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">3.</span><span><strong>Neutralization</strong> — Acid + Base → Salt + Water</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">4.</span><span><strong>Silicate Formation</strong> — Glass/Soap banana</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">5.</span><span><strong>Causticization</strong> — Soda ash se caustic soda banana</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">6.</span><span><strong>Electrolysis</strong> — Electricity se chemical reaction</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">7.</span><span><strong>Double Decomposition</strong> — Do compounds exchange karte hain</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">8.</span><span><strong>Calcination</strong> — Garam karna (dehydration)</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">9.</span><span><strong>Nitration</strong> — NO₂ group add karna</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">10.</span><span><strong>Sulfonation</strong> — SO₃H group add karna</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">11.</span><span><strong>Reduction</strong> — Hydrogen add / Oxygen hatana</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">12.</span><span><strong>Ammonolysis</strong> — Ammonia se reaction</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">13.</span><span><strong>Halogenation</strong> — Halogen add karna (F, Cl, Br, I)</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">14.</span><span><strong>Hydrolysis/Hydration</strong> — Water se todna/milana</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">15.</span><span><strong>Hydrogenation</strong> — Hydrogen add karna</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">16.</span><span><strong>Alkylation</strong> — Alkyl group add karna</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">17.</span><span><strong>Condensation</strong> — Do molecules ek bante hain</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">18.</span><span><strong>Polymerization</strong> — Chhote molecules → Bada polymer</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">19.</span><span><strong>Diazotization & Coupling</strong> — Dye banana</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">20.</span><span><strong>Fermentation</strong> — Microbes se chemical banana</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">21.</span><span><strong>Pyrolysis/Cracking</strong> — Heat se todna</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">22.</span><span><strong>Aromatization</strong> — Aromatic ring banana</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">23.</span><span><strong>Isomerization</strong> — Same formula, different structure</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">24.</span><span><strong>Hydroformylation (Oxo)</strong> — Aldehyde banana</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">25.</span><span><strong>Ion Exchange</strong> — Ions badalna</span></div>
+    </div>
+    <div class="toolkit-col blue-col">
+      <h4>🔄 Unit Operations (17) — Physical Changes</h4>
+      <div class="toolkit-item"><span class="toolkit-num">1.</span><span><strong>Fluid Dynamics</strong> — Liquid/gas ka flow manage karna</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">2.</span><span><strong>Heat Transfer</strong> — Garm/thanda karna</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">3.</span><span><strong>Evaporation</strong> — Liquid ko vapour banana</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">4.</span><span><strong>Humidification</strong> — Air mein moisture add karna</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">5.</span><span><strong>Gas Absorption</strong> — Gas ko liquid mein dissolve karna</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">6.</span><span><strong>Solvent Extraction</strong> — Solvent se chemical nikalna</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">7.</span><span><strong>Adsorption</strong> — Surface par chemical chipkana</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">8.</span><span><strong>Distillation</strong> — Boiling point se alag karna</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">9.</span><span><strong>Drying</strong> — Moisture hatana</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">10.</span><span><strong>Mixing</strong> — Cheezein milana</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">11.</span><span><strong>Classification/Sedimentation</strong> — Size ya weight se alag karna</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">12.</span><span><strong>Filtration</strong> — Filter se solid alag karna</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">13.</span><span><strong>Screening</strong> — Sieve se size ke hisab se sort karna</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">14.</span><span><strong>Crystallization</strong> — Crystal form karna</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">15.</span><span><strong>Centrifugation</strong> — Ghoomne se alag karna</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">16.</span><span><strong>Size Reduction</strong> — Cheez ko chhota/bada karna</span></div>
+      <div class="toolkit-item"><span class="toolkit-num">17.</span><span><strong>Materials Handling</strong> — Materials transport karna</span></div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: Flow Sheet -->
+  <div class="section-title">
+    <div class="icon">📋</div>
+    Slide 6: Flow Sheet — Process Ka Blueprint
+  </div>
+
+  <div class="concept-card">
+    <h3>Flow Sheet kya hota hai?</h3>
+    <p>Engineers Unit Processes aur Unit Operations ko sequence mein combine kar ke ek complete manufacturing procedure design karte hain. Is plan ko <strong>"Flow Sheet"</strong> kehte hain.</p>
+    <div class="highlight-box">
+      🏗️ <strong>Misaal — Plastic banana (Polymer):</strong><br>
+      Raw Materials → Mixing (UO) → Polymerization (UP) → Filtration (UO) → Drying (UO) → Finished Product
+    </div>
+  </div>
+
+  <!-- FLOW SHEET DIAGRAM -->
+  <div class="diagram-wrapper">
+    <h4>📋 Flow Sheet Example — Plastic Manufacturing</h4>
+    <svg width="100%" viewBox="0 0 760 200" style="max-width:760px">
+      <defs>
+        <marker id="fa" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#555"/></marker>
+        <marker id="fb" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#C0392B"/></marker>
+      </defs>
+      <!-- Step 0: Raw -->
+      <rect x="5" y="70" width="90" height="60" rx="8" fill="#F8F9FA" stroke="#ccc" stroke-width="2"/>
+      <text x="50" y="97" text-anchor="middle" font-size="10" fill="#555" font-family="serif" font-weight="bold">Raw</text>
+      <text x="50" y="111" text-anchor="middle" font-size="10" fill="#555" font-family="serif">Materials</text>
+      <text x="50" y="124" text-anchor="middle" font-size="9" fill="#aaa" font-family="serif">Kachcha Maal</text>
+      <path d="M 97 100 L 118 100" stroke="#555" stroke-width="2" marker-end="url(#fa)"/>
+      <!-- Step 1: Mixing -->
+      <rect x="120" y="60" width="100" height="80" rx="8" fill="#EBF5FB" stroke="#3498DB" stroke-width="2.5"/>
+      <text x="170" y="90" text-anchor="middle" font-size="11" fill="#2980B9" font-family="serif" font-weight="bold">Mixing</text>
+      <text x="170" y="107" text-anchor="middle" font-size="10" fill="#2980B9" font-family="serif">(Unit Operation)</text>
+      <text x="170" y="122" text-anchor="middle" font-size="9" fill="#888" font-family="serif">Physical Step</text>
+      <path d="M 222 100 L 243 100" stroke="#555" stroke-width="2" marker-end="url(#fa)"/>
+      <!-- Step 2: Polymerization -->
+      <rect x="245" y="55" width="120" height="90" rx="8" fill="#FDECEA" stroke="#C0392B" stroke-width="2.5"/>
+      <text x="305" y="85" text-anchor="middle" font-size="11" fill="#C0392B" font-family="serif" font-weight="bold">Polymer-</text>
+      <text x="305" y="100" text-anchor="middle" font-size="11" fill="#C0392B" font-family="serif">ization</text>
+      <text x="305" y="116" text-anchor="middle" font-size="10" fill="#C0392B" font-family="serif">(Unit Process)</text>
+      <text x="305" y="132" text-anchor="middle" font-size="9" fill="#888" font-family="serif">Chemical Change!</text>
+      <path d="M 367 100 L 388 100" stroke="#555" stroke-width="2" marker-end="url(#fa)"/>
+      <!-- Step 3: Filtration -->
+      <rect x="390" y="60" width="100" height="80" rx="8" fill="#EBF5FB" stroke="#3498DB" stroke-width="2.5"/>
+      <text x="440" y="90" text-anchor="middle" font-size="11" fill="#2980B9" font-family="serif" font-weight="bold">Filtration</text>
+      <text x="440" y="107" text-anchor="middle" font-size="10" fill="#2980B9" font-family="serif">(Unit Operation)</text>
+      <text x="440" y="122" text-anchor="middle" font-size="9" fill="#888" font-family="serif">Physical Step</text>
+      <!-- By-products arrow -->
+      <path d="M 440 142 L 440 168" stroke="#E67E22" stroke-width="2" marker-end="url(#fc)"/>
+      <defs><marker id="fc" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#E67E22"/></marker></defs>
+      <rect x="390" y="168" width="100" height="28" rx="6" fill="#FEF9E7" stroke="#E67E22" stroke-width="1.5"/>
+      <text x="440" y="186" text-anchor="middle" font-size="10" fill="#E67E22" font-family="serif">By-products</text>
+      <path d="M 492 100 L 513 100" stroke="#555" stroke-width="2" marker-end="url(#fa)"/>
+      <!-- Step 4: Drying -->
+      <rect x="515" y="60" width="100" height="80" rx="8" fill="#EBF5FB" stroke="#3498DB" stroke-width="2.5"/>
+      <text x="565" y="90" text-anchor="middle" font-size="11" fill="#2980B9" font-family="serif" font-weight="bold">Drying</text>
+      <text x="565" y="107" text-anchor="middle" font-size="10" fill="#2980B9" font-family="serif">(Unit Operation)</text>
+      <text x="565" y="122" text-anchor="middle" font-size="9" fill="#888" font-family="serif">Physical Step</text>
+      <path d="M 617 100 L 638 100" stroke="#555" stroke-width="2" marker-end="url(#fa)"/>
+      <!-- Final Product -->
+      <rect x="640" y="65" width="115" height="70" rx="10" fill="#EAFAF1" stroke="#27AE60" stroke-width="2.5"/>
+      <text x="697" y="92" text-anchor="middle" font-size="11" fill="#1E8449" font-family="serif" font-weight="bold">Finished</text>
+      <text x="697" y="108" text-anchor="middle" font-size="11" fill="#1E8449" font-family="serif">Product</text>
+      <text x="697" y="124" text-anchor="middle" font-size="9" fill="#888" font-family="serif">Tayaar Maal! 🎉</text>
+      <!-- Legend -->
+      <rect x="10" y="175" width="14" height="14" fill="#FDECEA" stroke="#C0392B" stroke-width="2" rx="3"/>
+      <text x="30" y="186" font-size="10" fill="#555" font-family="serif">Unit Process (Chemical)</text>
+      <rect x="220" y="175" width="14" height="14" fill="#EBF5FB" stroke="#3498DB" stroke-width="2" rx="3"/>
+      <text x="240" y="186" font-size="10" fill="#555" font-family="serif">Unit Operation (Physical)</text>
+    </svg>
+  </div>
+
+  <!-- SLIDE 7: Profitability -->
+  <div class="section-title">
+    <div class="icon">💰</div>
+    Slide 7: Pehla Rule — Profit Zaroori Hai!
+  </div>
+
+  <div class="stat-box">
+    <div style="font-size:1rem; opacity:0.7; margin-bottom:8px;">Manufacturing cost ka</div>
+    <div class="stat-number">50–80%</div>
+    <div class="stat-desc">Sirf Raw Materials (kachcha maal) par kharch hota hai!</div>
+    <div class="stat-quote">
+      "Pehle se pehle, highest possible chemical yield hasil karo... phir har unit operation mein power aur heat bachao."
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <h3>Industrial Chemistry mein Efficiency Kyun Zaroori Hai?</h3>
+    <p>Manufacturing ka 50 se 80 percent kharch sirf raw materials par hota hai. Iska matlab agar reaction ka yield (output) achha nahi, to business lose mein jaata hai.</p>
+    <p><strong>2 key objectives hote hain:</strong></p>
+    <div class="highlight-box">
+      🎯 <strong>1. Maximum Yield:</strong> Reaction se zyada se zyada product nikalo<br><br>
+      ⚡ <strong>2. Minimum Energy:</strong> Unit operations mein heat/power bachao
+    </div>
+  </div>
+
+  <!-- SLIDE 8: Pilot Plant -->
+  <div class="section-title">
+    <div class="icon">🧪</div>
+    Slide 8: Pilot Plant — Testing Ground
+  </div>
+
+  <div class="concept-card">
+    <h3>Koi bhi process seedha lab se factory nahi jaati!</h3>
+    <p>Pehle ek <strong>Pilot Plant</strong> banaya jaata hai — ye chhota scale production facility hoti hai jahan real conditions mein test hota hai.</p>
+    <div class="highlight-box">
+      🏗️ <strong>Pilot Plant ke 3 Fayde:</strong><br>
+      1. Chhote scale par galtiyan dhundhna — sasta padta hai<br>
+      2. Equipment par corrosion, wear & tear test karna<br>
+      3. Factory workers ko training dena (foremen ki training)
+    </div>
+  </div>
+
+  <!-- PILOT PLANT DIAGRAM -->
+  <div class="diagram-wrapper">
+    <h4>🔬 Laboratory → Pilot Plant → Full Factory</h4>
+    <svg width="100%" viewBox="0 0 700 180" style="max-width:700px">
+      <defs>
+        <marker id="ap" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#C0392B"/></marker>
+      </defs>
+      <!-- Lab -->
+      <rect x="10" y="40" width="160" height="100" rx="12" fill="#FEF9E7" stroke="#F39C12" stroke-width="2.5"/>
+      <text x="90" y="75" text-anchor="middle" font-size="28" font-family="serif">🔬</text>
+      <text x="90" y="105" text-anchor="middle" font-size="13" fill="#7D6608" font-family="serif" font-weight="bold">Laboratory</text>
+      <text x="90" y="124" text-anchor="middle" font-size="10" fill="#888" font-family="serif">Small scale testing</text>
+      <text x="90" y="138" text-anchor="middle" font-size="10" fill="#888" font-family="serif">Controlled environment</text>
+      <!-- Arrow + reason -->
+      <path d="M 172 90 L 245 90" stroke="#C0392B" stroke-width="3" marker-end="url(#ap)"/>
+      <text x="208" y="78" text-anchor="middle" font-size="9" fill="#C0392B" font-family="serif">Risk kam karo</text>
+      <!-- Pilot Plant -->
+      <rect x="247" y="25" width="200" height="130" rx="12" fill="#FDECEA" stroke="#C0392B" stroke-width="2.5"/>
+      <text x="347" y="65" text-anchor="middle" font-size="24" font-family="serif">🏗️</text>
+      <text x="347" y="95" text-anchor="middle" font-size="13" fill="#922B21" font-family="serif" font-weight="bold">PILOT PLANT</text>
+      <text x="347" y="112" text-anchor="middle" font-size="10" fill="#888" font-family="serif">Medium scale</text>
+      <text x="347" y="126" text-anchor="middle" font-size="10" fill="#888" font-family="serif">Test errors cheaply</text>
+      <text x="347" y="140" text-anchor="middle" font-size="10" fill="#888" font-family="serif">Train workers</text>
+      <!-- Arrow -->
+      <path d="M 449 90 L 522 90" stroke="#C0392B" stroke-width="3" marker-end="url(#ap)"/>
+      <text x="485" y="78" text-anchor="middle" font-size="9" fill="#C0392B" font-family="serif">Scale up!</text>
+      <!-- Factory -->
+      <rect x="524" y="15" width="170" height="150" rx="12" fill="#EAFAF1" stroke="#27AE60" stroke-width="2.5"/>
+      <text x="609" y="65" text-anchor="middle" font-size="30" font-family="serif">🏭</text>
+      <text x="609" y="100" text-anchor="middle" font-size="13" fill="#1E8449" font-family="serif" font-weight="bold">Full-Scale Factory</text>
+      <text x="609" y="118" text-anchor="middle" font-size="10" fill="#888" font-family="serif">Mass production</text>
+      <text x="609" y="134" text-anchor="middle" font-size="10" fill="#888" font-family="serif">Commercially profitable</text>
+      <text x="609" y="150" text-anchor="middle" font-size="10" fill="#27AE60" font-family="serif">✅ Proven & Tested</text>
+    </svg>
+  </div>
+
+  <!-- SLIDE 9: Chemical Control -->
+  <div class="section-title">
+    <div class="icon">🎛️</div>
+    Slide 9: Chemical Control — 3 Functions
+  </div>
+
+  <div class="concept-card">
+    <h3>Plant "Live" hone ke baad — Control System!</h3>
+    <p>Ek chalta hua plant static nahi hota — isko constant supervision chahiye. Quality aur efficiency maintain karne ke liye <strong>Chemical Control</strong> ka system hota hai.</p>
+  </div>
+
+  <div class="three-cols">
+    <div class="col-card">
+      <span class="icon-big">🔍</span>
+      <h5>1. Incoming Raw Materials</h5>
+      <p>Aane wale kachche maal ka analysis — quality check aur impurities (gandgiyan) detect karna</p>
+    </div>
+    <div class="col-card">
+      <span class="icon-big">📊</span>
+      <h5>2. In-Process Control</h5>
+      <p>Manufacturing ke dauran frequent tests — reactions ko "out of hand" hone se rokna</p>
+    </div>
+    <div class="col-card">
+      <span class="icon-big">✅</span>
+      <h5>3. Outgoing Products</h5>
+      <p>Tayaar product ka final analysis — ensure karo ke customer specifications meet ho rahi hain</p>
+    </div>
+  </div>
+
+  <!-- CONTROL FLOW DIAGRAM -->
+  <div class="diagram-wrapper">
+    <h4>🎛️ Chemical Control System — Quality at Every Stage</h4>
+    <svg width="100%" viewBox="0 0 700 140" style="max-width:700px">
+      <defs>
+        <marker id="ac" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#555"/></marker>
+        <marker id="ac2" markerWidth="7" markerHeight="7" refX="3" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#E74C3C" transform="rotate(90 3 3)"/></marker>
+      </defs>
+      <!-- Stage 1 -->
+      <rect x="10" y="45" width="140" height="60" rx="10" fill="#EBF5FB" stroke="#3498DB" stroke-width="2"/>
+      <text x="80" y="70" text-anchor="middle" font-size="10" fill="#1A5276" font-family="serif" font-weight="bold">Raw Materials</text>
+      <text x="80" y="85" text-anchor="middle" font-size="9" fill="#888" font-family="serif">Kachcha Maal</text>
+      <text x="80" y="99" text-anchor="middle" font-size="9" fill="#E74C3C" font-family="serif">🔍 Quality Check #1</text>
+      <!-- Arrow down (test) -->
+      <path d="M 80 107 L 80 128" stroke="#E74C3C" stroke-width="1.5" stroke-dasharray="4"/>
+      <text x="80" y="138" text-anchor="middle" font-size="9" fill="#E74C3C" font-family="serif">Impurity test</text>
+      <!-- Arrow right -->
+      <path d="M 152 75 L 195 75" stroke="#555" stroke-width="2" marker-end="url(#ac)"/>
+      <!-- Stage 2 -->
+      <rect x="197" y="35" width="160" height="80" rx="10" fill="#FDECEA" stroke="#C0392B" stroke-width="2"/>
+      <text x="277" y="63" text-anchor="middle" font-size="10" fill="#922B21" font-family="serif" font-weight="bold">Manufacturing Process</text>
+      <text x="277" y="79" text-anchor="middle" font-size="9" fill="#888" font-family="serif">(Reactions happening)</text>
+      <text x="277" y="97" text-anchor="middle" font-size="9" fill="#E74C3C" font-family="serif">📊 In-Process Control #2</text>
+      <path d="M 277 115 L 277 128" stroke="#E74C3C" stroke-width="1.5" stroke-dasharray="4"/>
+      <text x="277" y="138" text-anchor="middle" font-size="9" fill="#E74C3C" font-family="serif">Frequent tests</text>
+      <!-- Arrow -->
+      <path d="M 359 75 L 402 75" stroke="#555" stroke-width="2" marker-end="url(#ac)"/>
+      <!-- Stage 3 -->
+      <rect x="404" y="35" width="140" height="80" rx="10" fill="#EAFAF1" stroke="#27AE60" stroke-width="2"/>
+      <text x="474" y="63" text-anchor="middle" font-size="10" fill="#1E8449" font-family="serif" font-weight="bold">Finished Product</text>
+      <text x="474" y="79" text-anchor="middle" font-size="9" fill="#888" font-family="serif">Tayaar Maal</text>
+      <text x="474" y="97" text-anchor="middle" font-size="9" fill="#27AE60" font-family="serif">✅ Final Quality Check #3</text>
+      <path d="M 474 115 L 474 128" stroke="#27AE60" stroke-width="1.5" stroke-dasharray="4"/>
+      <text x="474" y="138" text-anchor="middle" font-size="9" fill="#27AE60" font-family="serif">Customer specs?</text>
+      <!-- Arrow -->
+      <path d="M 546 75 L 589 75" stroke="#555" stroke-width="2" marker-end="url(#ac)"/>
+      <!-- Delivery -->
+      <rect x="591" y="45" width="104" height="60" rx="10" fill="#F8F9FA" stroke="#ccc" stroke-width="1.5"/>
+      <text x="643" y="75" text-anchor="middle" font-size="20" font-family="serif">🚛</text>
+      <text x="643" y="96" text-anchor="middle" font-size="10" fill="#555" font-family="serif">Delivery!</text>
+    </svg>
+  </div>
+
+  <!-- SLIDE 10: Conclusion -->
+  <div class="section-title">
+    <div class="icon">🌍</div>
+    Slide 10: Conclusion — Duniya Ke Building Blocks
+  </div>
+
+  <div class="concept-card">
+    <h3>"These aren't just blocks. They are the building blocks of our world."</h3>
+    <p>Unit Processes aur Unit Operations sirf theory nahi hain — ye real duniya mein har jagah use hote hain:</p>
+    <div class="highlight-box">
+      💊 <strong>Dawaiyaan (Medicine)</strong> — Fermentation + Filtration + Drying<br>
+      ⚡ <strong>Energy</strong> — Combustion + Heat Transfer + Distillation<br>
+      🏃 <strong>Sports Equipment</strong> — Polymerization + Mixing + Forming<br>
+      🍕 <strong>Khana (Food)</strong> — Neutralization + Crystallization + Drying
+    </div>
+  </div>
+
+</div>
+
+<!-- MCQ SECTION -->
+<div class="mcq-section">
+  <div class="mcq-container">
+    <div class="section-title">
+      <div class="icon">📝</div>
+      50 MCQs — Apna Score Check Karo!
+    </div>
+
+    <div class="score-panel">
+      <div>
+        <div class="score-num" id="scoreDisplay">0 / 50</div>
+        <div class="score-label">Correct Answers</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:1.5rem; font-weight:700; color:#F0D060;" id="percentage">0%</div>
+        <div class="score-label">Percentage</div>
+      </div>
+      <button class="reset-btn" onclick="resetAll()">🔄 Reset All</button>
+    </div>
+
+    <div id="mcq-list"></div>
+  </div>
+</div>
+
+<div class="footer">
+  Chemical Engineering: The Universal Toolkit — Roman Urdu Study Guide | 50 MCQs with Answers
+</div>
+
+<script>
+const mcqs = [
+  { q: "Chemical Engineering ko kaun se 2 fundamental parts mein divide kiya gaya hai?", opts: ["Unit Processes aur Unit Operations", "Combustion aur Oxidation", "Mixing aur Heating", "Acids aur Bases"], ans: 0, exp: "Chemical Engineering = Unit Processes (chemical changes) + Unit Operations (physical changes)" },
+  { q: "Unit Process mein kya hota hai?", opts: ["Sirf temperature change", "Chemical identity badal jaati hai", "Sirf physical change", "Material alag hota hai"], ans: 1, exp: "Unit Process mein substance fundamentally ek naye chemical mein convert hota hai." },
+  { q: "Unit Operation mein kya hota hai?", opts: ["Naya molecule banta hai", "Chemical identity SAME rehti hai", "Reaction hoti hai", "Combustion hoti hai"], ans: 1, exp: "Unit Operation mein physical change hoti hai — chemical identity nahi badlati." },
+  { q: "Polymerization kaunsa type hai?", opts: ["Unit Operation", "Unit Process", "Physical Change", "Filtration"], ans: 1, exp: "Polymerization mein chhote monomers milkar bada polymer banate hain — chemical change hai, isliye Unit Process." },
+  { q: "Distillation kaunsa type hai?", opts: ["Unit Process", "Unit Operation", "Chemical Change", "Combustion"], ans: 1, exp: "Distillation mein boiling point se cheezein alag hoti hain — physical change, isliye Unit Operation." },
+  { q: "Flow Sheet kya hota hai?", opts: ["Ek chemical formula", "Complete manufacturing procedure ka plan", "Ek type ka filter", "Pilot plant ka naam"], ans: 1, exp: "Engineers Unit Processes aur Operations ko sequence mein jod kar Flow Sheet (blueprint) banate hain." },
+  { q: "Manufacturing cost ka kitna percent raw materials par hota hai?", opts: ["10-20%", "30-40%", "50-80%", "90-100%"], ans: 2, exp: "Industrial chemistry mein 50 se 80% manufacturing cost sirf raw materials (kachcha maal) hota hai." },
+  { q: "Pilot Plant ka kya faida hai?", opts: ["Product zyada banana", "Lab se seedha factory mein jaana", "Chhote scale par errors dhundhna", "Chemical reactions rokna"], ans: 2, exp: "Pilot Plant pehle chhoti scale par design test karta hai taake factory mein mahenge mistakes na hon." },
+  { q: "Chemical Control ke kitne functions hain?", opts: ["2", "3", "4", "5"], ans: 1, exp: "3 functions: (1) Incoming raw materials check, (2) In-process control, (3) Outgoing product check." },
+  { q: "Fermentation kaunsa Unit Process hai?", opts: ["Physical separation", "Microbes se chemical banana", "Distillation ka type", "Heating process"], ans: 1, exp: "Fermentation mein microorganisms chemicals produce karte hain — ye ek chemical change hai, isliye Unit Process." },
+  { q: "Filtration kaunsa type hai?", opts: ["Unit Process", "Chemical Change", "Unit Operation", "Polymerization"], ans: 2, exp: "Filtration mein solid aur liquid physically alag hote hain — chemical identity same rehti hai, isliye Unit Operation." },
+  { q: "Neutralization mein kya hota hai?", opts: ["Plastic banta hai", "Acid + Base → Salt + Water", "Oxygen nikalta hai", "Molecules bade hote hain"], ans: 1, exp: "Neutralization: Acid + Base → Salt + Water — ye ek chemical change hai (Unit Process)." },
+  { q: "In-Process Control ka kya matlab hai?", opts: ["Sirf final product check", "Manufacturing ke dauran frequent tests", "Raw materials khareednaa", "Equipment saaf karna"], ans: 1, exp: "In-process control mein manufacturing stages par frequent tests hote hain taake reactions control mein rahein." },
+  { q: "Combustion kaunsa type hai?", opts: ["Unit Operation", "Physical Process", "Unit Process", "Separation"], ans: 2, exp: "Combustion (jalna) mein fuel ki chemical identity completely badal jaati hai — energy release hoti hai. Unit Process hai." },
+  { q: "Mixing kaunsa type hai?", opts: ["Unit Process", "Unit Operation", "Chemical Reaction", "Combustion"], ans: 1, exp: "Mixing mein cheezein milti hain physically — unki chemical identity nahi badlati. Unit Operation hai." },
+  { q: "Pyrolysis/Cracking mein kya hota hai?", opts: ["Cheezein filter hoti hain", "Heat se molecules todte hain", "Liquid evaporate hota hai", "Gas absorb hoti hai"], ans: 1, exp: "Pyrolysis/Cracking mein heat se bade molecules chhote fragments mein toot jaate hain — chemical change. Unit Process." },
+  { q: "Electrolysis mein kya use hota hai?", opts: ["Heat", "Electricity", "Pressure", "Sound"], ans: 1, exp: "Electrolysis mein electricity se chemical reaction hoti hai — jaise water ka H₂ aur O₂ mein tootna." },
+  { q: "Halogenation mein kya add hota hai?", opts: ["Oxygen", "Hydrogen", "Halogen (F, Cl, Br, I)", "Carbon"], ans: 2, exp: "Halogenation mein halogen group (fluorine, chlorine, bromine, ya iodine) molecule mein add hota hai." },
+  { q: "Crystallization kaunsa type hai?", opts: ["Unit Process", "Chemical Reaction", "Unit Operation", "Combustion"], ans: 2, exp: "Crystallization mein crystals physically form hote hain — chemical identity same rehti hai. Unit Operation." },
+  { q: "Centrifugation mein separation kaise hoti hai?", opts: ["Heating se", "Filter se", "Ghoomne se (rotation)", "Electricity se"], ans: 2, exp: "Centrifugation mein rapid rotation se heavier particles alag ho jaate hain — physical process, Unit Operation." },
+  { q: "Hydrogenation mein kya add hota hai?", opts: ["Oxygen", "Hydrogen", "Carbon", "Nitrogen"], ans: 1, exp: "Hydrogenation mein hydrogen gas molecule mein add hoti hai — jaise liquid oil ka solid fat banana." },
+  { q: "Isomerization kya hai?", opts: ["Naya element banana", "Same formula, different structure", "Molecule todna", "Oxygen add karna"], ans: 1, exp: "Isomerization mein chemical formula same rehta hai lekin molecular structure different ho jaata hai." },
+  { q: "Adsorption mein kya hota hai?", opts: ["Liquid evaporate hota hai", "Chemical react karta hai", "Material surface par chipakta hai", "Gas compress hoti hai"], ans: 2, exp: "Adsorption mein molecules solid surface par adhere (chipak) jaate hain — physical process, Unit Operation." },
+  { q: "Kaunsa ek Unit Process ka example hai?", opts: ["Distillation", "Filtration", "Drying", "Oxidation"], ans: 3, exp: "Oxidation mein chemical identity badal jaati hai (oxygen react karti hai) — Unit Process hai." },
+  { q: "Kaunsa ek Unit Operation ka example hai?", opts: ["Fermentation", "Nitration", "Heat Transfer", "Sulfonation"], ans: 2, exp: "Heat Transfer mein sirf temperature change hoti hai — chemical identity same rehti hai. Unit Operation." },
+  { q: "Pilot Plant Laboratory se kaise different hai?", opts: ["Pilot plant mein zyada chemicals use hote hain", "Pilot plant medium scale par real conditions test karta hai", "Pilot plant mein experiments nahi hote", "Pilot plant sirf training ke liye hai"], ans: 1, exp: "Pilot Plant medium scale par real manufacturing conditions test karta hai — lab se bada, factory se chhota." },
+  { q: "Double Decomposition mein kya hota hai?", opts: ["Ek molecule do mein toot jaata hai", "Do compounds apne ions exchange karte hain", "Oxygen react karti hai", "Polymer banta hai"], ans: 1, exp: "Double Decomposition: AB + CD → AD + CB — do compounds apne parts exchange karte hain." },
+  { q: "Gas Absorption kaunsa type hai?", opts: ["Unit Process", "Chemical Reaction", "Unit Operation", "Combustion"], ans: 2, exp: "Gas Absorption mein gas physically liquid mein dissolve hoti hai — chemical change nahi. Unit Operation." },
+  { q: "Calcination aur Dehydration mein kya common hai?", opts: ["Dono mein liquid add hota hai", "Dono mein heating se water ya gas nikalta hai", "Dono mein electricity use hoti hai", "Dono mein polymer banta hai"], ans: 1, exp: "Calcination aur Dehydration dono mein heating se water ya gases remove hoti hain — Unit Process." },
+  { q: "Sulfonation mein konsa group add hota hai?", opts: ["OH group", "NH₂ group", "SO₃H group", "CH₃ group"], ans: 2, exp: "Sulfonation mein sulfonic acid group (–SO₃H) molecule mein add hota hai — detergents banana mein use hota hai." },
+  { q: "Chemical Control ka pehla function kya hai?", opts: ["Finished product check", "In-process tests", "Incoming raw materials ki analysis", "Equipment maintenance"], ans: 2, exp: "Chemical Control ka pehla function incoming raw materials ka analysis hai — quality aur impurities check karna." },
+  { q: "Humidification mein kya hota hai?", opts: ["Liquid dry hota hai", "Air mein moisture (namee) add hoti hai", "Gas compress hoti hai", "Crystal bante hain"], ans: 1, exp: "Humidification mein air mein water vapour add ki jaati hai — physical process, Unit Operation." },
+  { q: "Ammonolysis mein konsa chemical use hota hai?", opts: ["Oxygen", "Chlorine", "Ammonia", "Sulfur"], ans: 2, exp: "Ammonolysis mein ammonia (NH₃) react karta hai compound ke saath — Unit Process." },
+  { q: "Size Reduction kaunsa type hai?", opts: ["Unit Process", "Unit Operation", "Chemical Reaction", "Fermentation"], ans: 1, exp: "Size Reduction mein material ko physically chhota kiya jaata hai (grinding/crushing) — chemical identity same. Unit Operation." },
+  { q: "Kaunsa process plastic banana mein use hota hai?", opts: ["Neutralization", "Polymerization", "Calcination", "Electrolysis"], ans: 1, exp: "Plastic banana mein Polymerization use hoti hai — chhote monomers milke bada polymer chain banate hain." },
+  { q: "Screening kaunsa type hai aur kya karta hai?", opts: ["Unit Process; crystals banata hai", "Unit Operation; sieve se size ke hisab se sort karta hai", "Unit Process; gas absorb karta hai", "Unit Operation; liquid mix karta hai"], ans: 1, exp: "Screening ek Unit Operation hai jisme sieve se particles unki size ke hisab se alag kiye jaate hain." },
+  { q: "Diazotization process mainly kaunsi industry mein use hoti hai?", opts: ["Plastic", "Dye/Rang banana", "Petrol refining", "Glass banana"], ans: 1, exp: "Diazotization aur Coupling process mainly dyes (rang) banana mein use hoti hai — textile industry." },
+  { q: "Industrial chemistry mein 'high yield' kyun zaroori hai?", opts: ["Factories badi hoti hain", "Raw materials cost 50-80% hoti hai", "Workers zyada chahiye hote hain", "Government ka rule hai"], ans: 1, exp: "Kyunki raw materials manufacturing cost ka 50-80% hain, isliye maximum yield hi profitability ensure karta hai." },
+  { q: "Condensation reaction mein kya hota hai?", opts: ["Molecule toot jaata hai", "Do molecules milke ek bante hain (often water release)", "Molecule garam hota hai", "Gas liquid banti hai"], ans: 1, exp: "Condensation mein do molecules milke ek bada molecule banate hain — aksar water ya chhota molecule release hoti hai." },
+  { q: "Solvent Extraction kaunsa type hai?", opts: ["Unit Process", "Unit Operation", "Chemical Change", "Combustion"], ans: 1, exp: "Solvent Extraction mein solvent se desired chemical physically nikala jaata hai — chemical identity same. Unit Operation." },
+  { q: "Evaporation aur Evaporative Cooling mein kya farq hai?", opts: ["Dono same hain", "Evaporation se liquid reduce hota hai; Evaporative Cooling se temperature kam hoti hai", "Dono mein chemical change hoti hai", "Evaporation sirf lab mein hoti hai"], ans: 1, exp: "Evaporation se liquid concentrate hota hai (liquid kam hota hai). Evaporative Cooling temperature reduce karne ke liye hoti hai." },
+  { q: "Materials Handling kaunsa type hai?", opts: ["Unit Process", "Chemical Reaction", "Unit Operation", "Polymerization"], ans: 2, exp: "Materials Handling mein materials ko plant ke andar transport kiya jaata hai — physical process, Unit Operation." },
+  { q: "Alkylation mein kya add hota hai?", opts: ["Halogen group", "Alkyl group", "Nitro group", "Sulfonic group"], ans: 1, exp: "Alkylation mein alkyl group (jaise methyl CH₃ ya ethyl C₂H₅) molecule mein add hota hai." },
+  { q: "Kaunsa process wine ya beer banana mein use hota hai?", opts: ["Distillation", "Fermentation", "Polymerization", "Electrolysis"], ans: 1, exp: "Fermentation mein yeast sugar ko alcohol mein convert karta hai — beer, wine banana mein use hota hai. Unit Process." },
+  { q: "Hydroformylation (Oxo process) se kya banta hai?", opts: ["Polymer", "Alkyl group", "Aldehyde", "Crystal"], ans: 2, exp: "Oxo process (Hydroformylation) se aldehydes banate hain — jo phir alcohols aur acids mein convert hote hain." },
+  { q: "Pilot Plant mein corrosion test kyun kiya jaata hai?", opts: ["Profit increase ke liye", "Long-term equipment damage assess karne ke liye", "Workers train karne ke liye", "Product test karne ke liye"], ans: 1, exp: "Corrosion, wear & tear test Pilot Plant mein hota hai taake pata chale equipment factory scale par kitne der chalega." },
+  { q: "Kaunsi cheez 'Flow Sheet' mein hoti hai?", opts: ["Sirf chemical formulas", "Unit Processes aur Unit Operations ka sequence", "Sirf equipment list", "Workers ki list"], ans: 1, exp: "Flow Sheet ek blueprint hai jisme Unit Processes aur Unit Operations ko sequence mein arrange kiya jaata hai." },
+  { q: "Ion Exchange kaunsa type hai?", opts: ["Unit Operation", "Unit Process", "Physical Change only", "Mechanical process"], ans: 1, exp: "Ion Exchange mein ions chemically replace hote hain — water softening mein use hota hai. Unit Process hai." },
+  { q: "Aromatization se kya banta hai?", opts: ["Polymer chain", "Aromatic ring (benzene-type)", "Salt", "Crystal"], ans: 1, exp: "Aromatization se aromatic compounds bante hain jisme benzene-type ring hoti hai — Unit Process hai." },
+  { q: "Outgoing Finished Products ka chemical control kyun hota hai?", opts: ["Profit badhaane ke liye", "Ensure karna ke product customer specifications meet kare", "Workers train karne ke liye", "Equipment check karne ke liye"], ans: 1, exp: "Final quality check ensure karta hai ke tayaar product customer ki zarooraton aur specifications ko poora kare." }
+];
+
+let scores = new Array(mcqs.length).fill(null);
+
+function buildMCQs() {
+  const container = document.getElementById('mcq-list');
+  container.innerHTML = '';
+  mcqs.forEach((mcq, i) => {
+    const card = document.createElement('div');
+    card.className = 'mcq-card';
+    card.id = `mcq-${i}`;
+
+    const opts = mcq.opts.map((o, j) => 
+      `<button class="mcq-opt" onclick="checkAnswer(${i}, ${j})" id="opt-${i}-${j}">${String.fromCharCode(65+j)}. ${o}</button>`
+    ).join('');
+
+    card.innerHTML = `
+      <div class="mcq-num">Question ${i+1} of 50</div>
+      <div class="mcq-q">${mcq.q}</div>
+      <div class="mcq-options">${opts}</div>
+      <button class="show-ans-btn" onclick="showAnswer(${i})">💡 Answer Dikhaao</button>
+      <div class="mcq-answer" id="ans-${i}">✅ <strong>Sahi Jawab:</strong> ${mcq.opts[mcq.ans]}<br><br>📖 <strong>Explanation:</strong> ${mcq.exp}</div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function checkAnswer(qIndex, optIndex) {
+  if (scores[qIndex] !== null) return;
+  const correct = mcqs[qIndex].ans;
+  scores[qIndex] = optIndex === correct ? 1 : 0;
+
+  for (let j = 0; j < mcqs[qIndex].opts.length; j++) {
+    const btn = document.getElementById(`opt-${qIndex}-${j}`);
+    btn.disabled = true;
+    if (j === correct) btn.classList.add('correct');
+    else if (j === optIndex) btn.classList.add('wrong');
+  }
+
+  document.getElementById(`ans-${qIndex}`).classList.add('show');
+  updateScore();
+}
+
+function showAnswer(qIndex) {
+  document.getElementById(`ans-${qIndex}`).classList.add('show');
+  if (scores[qIndex] === null) {
+    scores[qIndex] = 0;
+    for (let j = 0; j < mcqs[qIndex].opts.length; j++) {
+      const btn = document.getElementById(`opt-${qIndex}-${j}`);
+      btn.disabled = true;
+      if (j === mcqs[qIndex].ans) btn.classList.add('correct');
+    }
+    updateScore();
+  }
+}
+
+function updateScore() {
+  const correct = scores.filter(s => s === 1).length;
+  const answered = scores.filter(s => s !== null).length;
+  document.getElementById('scoreDisplay').textContent = `${correct} / ${answered}`;
+  const pct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+  document.getElementById('percentage').textContent = `${pct}%`;
+}
+
+function resetAll() {
+  scores = new Array(mcqs.length).fill(null);
+  buildMCQs();
+  updateScore();
+}
+
+buildMCQs();
+</script>
+</body>
+</html>
